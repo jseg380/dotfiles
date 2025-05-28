@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+# Exec=/usr/bin/sh -c "pgrep -i slack > /dev/null 2>&1 && firefox -P Wazuh %U || firefox %U"
+Exec=/usr/bin/sh $HOME/.local/libexec/launch-firefox.sh %u
+Terminal=false
+X-MultipleArgs=false
+Icon=firefox
+StartupWMClass=firefox
+DBusActivatable=false
+Categories=GNOME;GTK;Network;WebBrowser;
+MimeType=application/json;application/pdf;application/rdf+xml;application/rss+xml;application/x-xpinstall;application/xhtml+xml;application/xml;audio/flac;audio/ogg;audio/webm;image/avif;image/gif;image/jpeg;image/png;image/svg+xml;image/webp;text/html;text/xml;video/ogg;video/webm;x-scheme-handler/chrome;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/mailto;
+StartupNotify=true
+Name=Firefox
