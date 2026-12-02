@@ -25,8 +25,9 @@
 [merge]
 	conflictStyle = zdiff3
 
-[includeIf "gitdir:~/Projects/"]
+; [includeIf "gitdir:~/Projects/"]
+[include]
     path = ./config-personal
 
-[includeIf "gitdir:~/QA/"]
-    path = ./config-work
+; [includeIf "gitdir:~/Downloads/"]
+;     path = ./config-work

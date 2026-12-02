@@ -1,7 +1,10 @@
 [user]
     name = Juan Manuel Segura
-    email = juanmanuel.segura@wazuh.com
+    email = juanmanuel.segura@work-domain.com
 	signingKey = /home/juanma/.ssh/id_ed25519_work.pub
 
 [url "git@github.com-work"]
     insteadOf = git@github.com
+
+[gpg "ssh"]
+	allowedSignersFile = /home/juanma/.ssh/allowed_signers
