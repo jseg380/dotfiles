@@ -1,0 +1,18 @@
+[Annotations]
+annotationToolType=2
+rectangleFillColor=255,0,0,0
+
+[General]
+autoSaveImage=true
+clipboardGroup=PostScreenshotCopyImage
+ocrLanguages=afr
+
+[ImageSave]
+imageFilenameTemplate=Screenshot_<yyyy>-<MM>-<dd>_<HH>-<mm>-<ss>
+lastImageSaveAsLocation=file:///home/juanma/Pictures/Beamng mods.png
+lastImageSaveLocation=file:///home/juanma/Pictures/Beamng mods.png
+translatedScreenshotsFolder=Screenshots
+
+[VideoSave]
+translatedScreencastsFolder=Screencasts
+videoFilenameTemplate=Screencast_<yyyy>-<MM>-<dd>_<HH>-<mm>-<ss>
