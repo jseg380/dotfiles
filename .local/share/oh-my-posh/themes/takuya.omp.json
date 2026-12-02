@@ -2,133 +2,137 @@
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
   "blocks": [
     {
+      "type": "prompt",
       "alignment": "left",
       "segments": [
         {
-          "background": "#0077c2",
-          "foreground": "#ffffff",
           "leading_diamond": "\u256d\u2500\ue0b6",
-          "style": "diamond",
           "template": " {{ .Name }} ",
-          "type": "shell"
+          "foreground": "#ffffff",
+          "background": "#0077c2",
+          "type": "shell",
+          "style": "diamond"
         },
         {
-          "background": "#ef5350",
-          "foreground": "#FFFB38",
-          "properties": {
+          "options": {
             "root_icon": "\uf292"
           },
-          "style": "diamond",
           "template": "<parentBackground>\ue0b0</> \uf0e7 ",
-          "type": "root"
+          "foreground": "#FFFB38",
+          "background": "#ef5350",
+          "type": "root",
+          "style": "diamond"
         },
         {
-          "background": "#444444",
-          "foreground": "#E4E4E4",
-          "powerline_symbol": "\ue0b0",
-          "properties": {
+          "options": {
+            "mapped_locations": {
+              "~/Projects/TFG/Trabajo-Fin-Grado/": "tfg 💻"
+            },
+            "mapped_locations_enabled": true,
             "style": "full"
           },
-          "style": "powerline",
           "template": " {{ .Path }} ",
-          "type": "path"
+          "foreground": "#E4E4E4",
+          "powerline_symbol": "\ue0b0",
+          "background": "#444444",
+          "type": "path",
+          "style": "powerline"
         },
         {
+          "options": {
+            "branch_icon": "\ue725 ",
+            "fetch_stash_count": true,
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "template": " {{ .HEAD }} {{ if .Working.Changed }}{{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#ef5350> \uf046 {{ .Staging.String }}</>{{ end }}{{ if and (or .Working.Changed .Staging.Changed) (gt .StashCount 0) }} | {{ end }}{{ if gt .StashCount 0 }}\ueb4b {{ .StashCount }} {{ end }}",
+          "foreground": "#011627",
+          "powerline_symbol": "\ue0b0",
           "background": "#FFFB38",
+          "type": "git",
+          "style": "powerline",
           "background_templates": [
             "{{ if or (.Working.Changed) (.Staging.Changed) }}#ffeb95{{ end }}",
             "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#c5e478{{ end }}",
             "{{ if gt .Ahead 0 }}#C792EA{{ end }}",
             "{{ if gt .Behind 0 }}#C792EA{{ end }}"
-          ],
-          "foreground": "#011627",
-          "powerline_symbol": "\ue0b0",
-          "properties": {
-            "branch_icon": "\ue725 ",
-            "fetch_status": true,
-            "fetch_upstream_icon": true,
-            "fetch_stash_count": true
-          },
-          "style": "powerline",
-          "template": " {{ .HEAD }} {{ if .Working.Changed }}{{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#ef5350> \uf046 {{ .Staging.String }}</>{{ end }}{{ if and (or .Working.Changed .Staging.Changed) (gt .StashCount 0) }} | {{ end }}{{ if gt .StashCount 0 }}\ueb4b {{ .StashCount }} {{ end }}",
-          "type": "git"
+          ]
         }
-      ],
-      "type": "prompt"
+      ]
     },
     {
+      "type": "prompt",
       "alignment": "right",
       "segments": [
         {
-          "background": "#016817",
-          "foreground": "#f2f2f2",
           "leading_diamond": " \ue0b6",
-          "style": "diamond",
+          "trailing_diamond": "\ue0b4",
           "template": "{{ if .Env.PYENV_VERSION }}\ue235 {{ .Env.PYENV_VERSION }}{{ end }}",
-          "trailing_diamond": "\ue0b4",
-          "type": "text"
+          "foreground": "#f2f2f2",
+          "background": "#016817",
+          "type": "text",
+          "style": "diamond"
         },
         {
-          "background": "#ffc107",
-          "foreground": "#18354c",
           "leading_diamond": " \ue0b6",
-          "style": "diamond",
+          "trailing_diamond": "\ue0b4",
           "template": " \ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} ",
-          "trailing_diamond": "\ue0b4",
-          "type": "python"
+          "foreground": "#18354c",
+          "background": "#ffc107",
+          "type": "python",
+          "style": "diamond"
         },
         {
-          "background": "#303030",
-          "foreground": "#3C873A",
-          "leading_diamond": " \ue0b6",
-          "properties": {
+          "options": {
             "fetch_package_manager": true,
             "npm_icon": " <#cc3a3a>\ue5fa</> ",
             "yarn_icon": " <#348cba>\ue6a7</>"
           },
-          "style": "diamond",
-          "template": "\ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+          "leading_diamond": " \ue0b6",
           "trailing_diamond": "\ue0b4",
-          "type": "node"
+          "template": "\ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+          "foreground": "#3C873A",
+          "background": "#303030",
+          "type": "node",
+          "style": "diamond"
         },
         {
-          "background": "#40c4ff",
-          "foreground": "#ffffff",
-          "invert_powerline": true,
           "leading_diamond": " \ue0b6",
-          "style": "diamond",
-          "template": " \ue641 {{ .CurrentDate | date .Format }} ",
           "trailing_diamond": "\ue0b4",
-          "type": "time"
+          "template": " \ue641 {{ .CurrentDate | date .Format }} ",
+          "foreground": "#ffffff",
+          "background": "#40c4ff",
+          "type": "time",
+          "style": "diamond",
+          "invert_powerline": true
         }
-      ],
-      "type": "prompt"
+      ]
     },
     {
+      "type": "prompt",
       "alignment": "left",
-      "newline": true,
       "segments": [
         {
-          "foreground": "#21c7c7",
-          "style": "plain",
           "template": "\u2570\u2500",
-          "type": "text"
+          "foreground": "#21c7c7",
+          "type": "text",
+          "style": "plain"
         },
         {
-          "foreground": "#e0f8ff",
-          "foreground_templates": [
-            "{{ if gt .Code 0 }}#ef5350{{ end }}"
-          ],
-          "properties": {
+          "options": {
             "always_enabled": true
           },
+          "template": "❯ ",
+          "foreground": "#e0f8ff",
+          "type": "status",
           "style": "plain",
-          "template": "\u276f ",
-          "type": "status"
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#ef5350{{ else }}#e0f8ff{{ end }}"
+          ]
         }
       ],
-      "type": "prompt"
+      "newline": true
     }
   ],
-  "version": 3
+  "version": 4
 }
