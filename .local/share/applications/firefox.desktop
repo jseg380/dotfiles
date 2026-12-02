@@ -2,7 +2,7 @@
 Version=1.0
 Type=Application
 # Exec=/usr/bin/sh -c "pgrep -i slack > /dev/null 2>&1 && firefox -P Wazuh %U || firefox %U"
-Exec=/usr/bin/sh $HOME/.local/libexec/launch-firefox.sh %u
+Exec=/usr/bin/sh $HOME/.local/libexec/firefox/launch-firefox.sh %u
 Terminal=false
 X-MultipleArgs=false
 Icon=firefox
