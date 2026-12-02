@@ -23,11 +23,17 @@ end
 -- Key mappings
 -------------------------------------------------------------------------------
 
--- WhichKey: assignments
-lvim.builtin.which_key.mappings.r = {
-  run_python_program, "Run python file"
-}
-
-lvim.builtin.which_key.mappings.l.f = {
-  "<cmd>!ruff format --respect-gitignore --quiet %<CR>", "Format ruff"
-}
+-- Assign keybindings local to the buffer 
+local which_key = require("which-key")
+which_key.register(
+  {
+    l = {
+      f = { "<cmd>!ruff format --respect-gitignore --quiet %<CR>", "Format ruff" },
+    },
+    r = { run_python_program, "Run file in python" }
+  },
+  {
+    prefix = "<leader>",
+    buffer = vim.api.nvim_get_current_buf(),
+  }
+)

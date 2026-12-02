@@ -1,6 +1,7 @@
 -------------------------------------------------------------------------------
 -- Vim::Options
 -------------------------------------------------------------------------------
+require("lvim.lsp.manager").setup("tsserver")
 
 do
   local spaces = 2
@@ -33,13 +34,32 @@ end
 
 
 -------------------------------------------------------------------------------
+-- LSP
+-------------------------------------------------------------------------------
+
+-- Setup prettier for formatting the file
+require("lvim.lsp.manager").setup("prettier")
+
+
+
+-------------------------------------------------------------------------------
 -- Key mappings
 -------------------------------------------------------------------------------
 
--- WhichKey: assignments
-lvim.builtin.which_key.mappings.r = {
-  run_node_program, "Run file in node"
-}
+-- Assign keybindings local to the buffer 
+local which_key = require("which-key")
+which_key.register(
+  {
+    l = {
+      f = { ":silent! !prettier --write --log-level=silent %<CR>", "Format with Prettier" },
+    },
+    r = { run_node_program, "Run file in node" }
+  },
+  {
+    prefix = "<leader>",
+    buffer = vim.api.nvim_get_current_buf(),
+  }
+)
 
 
 
@@ -102,29 +122,33 @@ local job_id = nil
 
 --- 2. Debug Adapter Protocol (DAP)
 
--- Override or extend configuration of lvim.builtin.dap
-local dap = require("dap")
 
--- JavaScript / Nodejs
-dap.adapters["pwa-node"] = {
-  type = "server",
-  host = "localhost",
-  port = tostring(node_port),
-  executable = {
-    command = "node",
-    args = {
-      "/home/juanma/.local/share/lvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
-      tostring(node_port)
+local status, dap = pcall(require, "dap")
+if status then
+  -- Override or extend configuration of lvim.builtin.dap
+
+  -- JavaScript / Nodejs
+  dap.adapters["pwa-node"] = {
+    type = "server",
+    host = "localhost",
+    port = tostring(node_port),
+    executable = {
+      command = "node",
+      args = {
+        "/home/juanma/.local/share/lvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js",
+        tostring(node_port)
+      },
     },
-  },
-}
+  }
 
-dap.configurations.javascript = {
-  {
-    type = "pwa-node",
-    request = "launch",
-    name = "Launch file",
-    program = "${file}",
-    cwd = "${workspaceFolder}",
-  },
-}
+  dap.configurations.javascript = {
+    {
+      type = "pwa-node",
+      request = "launch",
+      name = "Launch file",
+      program = "${file}",
+      cwd = "${workspaceFolder}",
+    },
+  }
+
+end

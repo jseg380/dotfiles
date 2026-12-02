@@ -18,6 +18,13 @@ vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 vim.opt.foldenable = false
 
 
+-- Disable providers
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
+
 -- Soft wrapping
 vim.opt.wrap = false              -- Disabled by default
 vim.opt.showbreak = "↳\\"         -- Show char at new line when it is wrapped
@@ -136,7 +143,7 @@ lvim.reload_config_on_save = false
 -------------------------------------------------------------------------------
 
 -- Complete commandline (cmp-cmdline)
-lvim.builtin.cmp.cmdline.enable = true
+-- lvim.builtin.cmp.cmdline.enable = true
 
 
 -- Treesitter (nvim-treesitter)
@@ -146,8 +153,8 @@ lvim.builtin.treesitter.ignore_install = {
 }
 
 
--- Additional plugin list
 lvim.plugins = {
+  -- Languages {{
   -- Markdown
   {
     "brianhuster/live-preview.nvim",
@@ -169,6 +176,32 @@ lvim.plugins = {
       vim.g.vimtex_fold_enabled = true
     end
   },
+
+  -- CSV not a language though, just a format
+  {
+    "hat0uma/csvview.nvim",
+    ---@module "csvview"
+    ---@type CsvView.Options
+    ft = "csv",
+    opts = {
+      parser = { comments = { "#", "//" } },
+      keymaps = {
+        -- Text objects for selecting fields
+        textobject_field_inner = { "if", mode = { "o", "x" } },
+        textobject_field_outer = { "af", mode = { "o", "x" } },
+        -- Excel-like navigation:
+        -- Use <Tab> and <S-Tab> to move horizontally between fields.
+        -- Use <Enter> and <S-Enter> to move vertically between rows and place the cursor at the end of the field.
+        -- Note: In terminals, you may need to enable CSI-u mode to use <S-Tab> and <S-Enter>.
+        jump_next_field_end = { "<Tab>", mode = { "n", "v" } },
+        jump_prev_field_end = { "<S-Tab>", mode = { "n", "v" } },
+        jump_next_row = { "<Enter>", mode = { "n", "v" } },
+        jump_prev_row = { "<S-Enter>", mode = { "n", "v" } },
+      },
+    },
+    cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
+  },
+  -- }}
 
   -- Symbols Outline (list of functions and variables)
   {
@@ -254,21 +287,35 @@ lvim.plugins = {
       "mfussenegger/nvim-dap",
     },
   },
-  {
-    -- enabled = false,
-    "github/copilot.vim",
-    event = "InsertEnter",
-    cmd = { "Copilot" },
-    config = function()
-      -- Set copilot mappings
-      vim.g.copilot_no_tab_map = true
-      vim.g.copilot_assume_mapped = true
 
-      -- Accept suggestion
-      vim.keymap.set('i', '<S-CR>', 'copilot#Accept("<CR>")',
-        { noremap = true, silent = true, expr=true, replace_keycodes = false })
-    end,
-  }
+  -- Github copilot
+  -- {
+  --   enabled = false,
+  --   "github/copilot.vim",
+  --   event = "InsertEnter",
+  --   cmd = { "Copilot" },
+  --   config = function()
+  --     -- Set copilot mappings
+  --     vim.g.copilot_no_tab_map = true
+  --     vim.g.copilot_assume_mapped = true
+
+  --     -- Accept suggestion
+  --     vim.keymap.set('i', '<S-CR>', 'copilot#Accept("<CR>")',
+  --       { noremap = true, silent = true, expr=true, replace_keycodes = false })
+  --   end,
+  -- },
+
+  -- Disable because of outdated version compatibility issues
+  {
+    "vim-illuminate",
+    enabled = false,
+  },
+
+  -- Disable because of outdated version compatibility issues
+  {
+    "indent-blankline.nvim",
+    enabled = false,
+  },
 }
 
 
@@ -282,9 +329,9 @@ lvim.plugins = {
 
 
 -- WhichKey: default values unassignments
-lvim.builtin.which_key.mappings.b.W = nil
-lvim.builtin.which_key.mappings.d.g = nil
-lvim.builtin.which_key.mappings.T = nil
+lvim.builtin.which_key.mappings["b"]["W"] = nil
+lvim.builtin.which_key.mappings["d"]["g"] = nil
+lvim.builtin.which_key.mappings["T"] = nil
 lvim.builtin.which_key.mappings[";"] = nil
 
 
@@ -297,11 +344,11 @@ lvim.builtin.which_key.mappings["b"]["<Right>"] = {
   "<cmd>BufferLineMoveNext<cr>", "Move buffer to the right"
 }
 
-lvim.builtin.which_key.mappings.b.d = {
+lvim.builtin.which_key.mappings["b"]["d"] = {
   "<cmd>Neogen<cr>", "Generate docstring"
 }
 
-lvim.builtin.which_key.mappings.T = {
+lvim.builtin.which_key.mappings["T"] = {
   name = "Tabs",
   t = { "<cmd>tabnew<CR>", "New Tab" },
   n = { "<cmd>tabnext<CR>", "Next Tab" },
@@ -309,7 +356,7 @@ lvim.builtin.which_key.mappings.T = {
   c = { "<cmd>tabclose<CR>", "Close Tab" },
 }
 
-lvim.builtin.which_key.mappings.S = {
+lvim.builtin.which_key.mappings["S"] = {
   name = "Session",
   s = { function() require("persistence").load() end, "Restore session (cwd)" },
   l = { function() require("persistence").load({ last = true }) end, "Restore last session" },
@@ -324,6 +371,13 @@ lvim.builtin.which_key.mappings["C"] = {
   d = { "<cmd>Copilot disable<CR>", "Disable" },
 }
 
+lvim.builtin.which_key.mappings["l"]["A"] = {
+  function()
+    vim.lsp.buf.code_action({})
+  end,
+  "All code actions",
+}
+
 
 -------------------------------------------------------------------------------
 -- Language Server Protocol (LSP)
@@ -334,7 +388,24 @@ lvim.builtin.which_key.mappings["C"] = {
 
 
 -- Increase LSP logging level
-vim.lsp.set_log_level("debug")
+-- vim.lsp.set_log_level("debug")
+
+
+-- This forces clangd to use the compile_commands.json in the project root.
+-- It overrides the default startup command for the clangd server.
+table.insert(lvim.lsp.automatic_configuration.skipped_servers, "clangd")
+
+local lspconfig = require("lspconfig")
+
+lspconfig.clangd.setup({
+  cmd = {
+    "clangd",
+    -- This tells clangd to ask GCC how to build files.
+    -- It will get the correct system include paths for C.
+    -- This is the key to solving the header confusion.
+    "--query-driver=/usr/bin/gcc",
+  },
+})
 
 
 -- Fish LSP
